@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayZ Map Config Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DayZ Map Config Editor</h1>
+            <div class="header-actions">
+                <input type="file" id="fileInput" accept=".json" style="display: none;">
+                <button id="uploadBtn" class="btn btn-primary">Upload JSON</button>
+                <button id="downloadBtn" class="btn btn-success" disabled>Download JSON</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-panel">
+                <div class="section">
+                    <h2>Config Settings</h2>
+                    <div id="configEditor" class="config-editor"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Server Markers</h2>
+                        <button id="addMarkerBtn" class="btn btn-primary" disabled>Add Marker</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="markersTable">
+                            <thead>
+                                <tr>
+                                    <th>UID</th>
+                                    <th>Text</th>
+                                    <th>Icon</th>
+                                    <th>Color</th>
+                                    <th>Position</th>
+                                    <th>Visibility</th>
+                                    <th>3D</th>
+                                    <th>Locked</th>
+                                    <th>Persist</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="markersTableBody">
+                                <tr>
+                                    <td colspan="10" class="empty-message">Upload a JSON file to begin editing</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <h2>Live JSON Preview</h2>
+                <pre id="jsonPreview"><code>Upload a JSON file to see preview</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marker Edit/Add Modal -->
+    <div id="markerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Edit Marker</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="markerForm">
+                    <div class="form-group">
+                        <label for="m_UID">UID:</label>
+                        <input type="text" id="m_UID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="m_Text">Text:</label>
+                        <input type="text" id="m_Text" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="m_IconName">Icon Name:</label>
+                        <input type="text" id="m_IconName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="m_Color">Color (integer):</label>
+                        <input type="number" id="m_Color" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position:</label>
+                        <div class="position-inputs">
+                            <input type="number" id="m_PositionX" placeholder="X" step="0.0001" required>
+                            <input type="number" id="m_PositionY" placeholder="Y" step="0.0001" required>
+                            <input type="number" id="m_PositionZ" placeholder="Z" step="0.0001" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="m_Visibility">Visibility:</label>
+                        <input type="number" id="m_Visibility" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="m_Is3D">
+                            Is 3D
+                        </label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="m_Locked">
+                            Locked
+                        </label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="m_Persist">
+                            Persist
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
